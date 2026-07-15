@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסמך מעבר ניהול צוות — צוות בועז</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Frank+Ruhl+Libre:wght@300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0D9;
+    --paperSoft:#FAF8E8;
+    --ink:#000000;
+    --sun:#FFF282;
+    --sunDeep:#E8D940;
+    --neon:#FF8FB0;
+    --neonDeep:#E36F92;
+    --mute:#7D7D7D;
+    --muteLight:#A8A8A8;
+    --line:#E1E1E1;
+    --up:#1F6E47;
+    --down:#B14A3C;
+    --ghost:#E8E4C5;
+    --zebra:#F3F3F3;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Rubik', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--sun);}
+
+  .skip-link{
+    position:absolute; right:8px; top:-60px; background:var(--ink); color:#fff;
+    padding:10px 16px; z-index:100; transition:top .15s ease;
+  }
+  .skip-link:focus{top:8px;}
+
+  header.site-header{
+    padding:56px 24px 28px;
+    max-width:980px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--mute);
+    margin:0 0 14px;
+  }
+  .site-title{
+    font-family:'Rubik', sans-serif;
+    font-weight:500;
+    font-size:clamp(28px,5vw,42px);
+    margin:0 0 12px;
+    border-bottom:3px solid var(--sun);
+    display:inline-block;
+    padding-bottom:10px;
+  }
+  .site-meta{
+    font-size:14px;
+    color:var(--mute);
+    margin:0;
+    font-variant-numeric:tabular-nums;
+  }
+
+  nav.tabs{
+    position:sticky; top:0; z-index:20;
+    background:var(--paper);
+    border-bottom:1px solid var(--ink);
+    padding:0 24px;
+    max-width:980px;
+    margin:0 auto;
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    overflow-x:auto;
+  }
+  .tab-btn{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-bottom:none;
+    border-radius:0;
+    padding:14px 24px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    white-space:nowrap;
+    transition:background .12s ease;
+  }
+  .tab-btn .tab-num{
+    font-size:11px;
+    color:var(--mute);
+    font-variant-numeric:tabular-nums;
+  }
+  .tab-btn:hover{background:var(--paperSoft);}
+  .tab-btn:focus-visible{outline:2px solid var(--ink); outline-offset:-2px;}
+  .tab-btn[aria-selected="true"]{
+    background:var(--sun);
+    border-color:var(--ink);
+  }
+  .tab-btn[aria-selected="true"] .tab-num{color:var(--ink);}
+
+  main{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 24px 100px;
+  }
+  .panel{display:none;}
+  .panel.active{display:block; animation:fade .2s ease;}
+  @media (prefers-reduced-motion:reduce){ .panel.active{animation:none;} }
+  @keyframes fade{ from{opacity:0;} to{opacity:1;} }
+
+  .ghost-num{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:300;
+    font-size:min(160px,22vw);
+    color:var(--ghost);
+    line-height:1;
+    margin:24px 0 -22px;
+    user-select:none;
+  }
+  .employee-name{
+    font-size:clamp(26px,4vw,34px);
+    font-weight:500;
+    margin:0 0 20px;
+  }
+  .team-tag{
+    font-size:12px;
+    color:var(--mute);
+    margin:0 0 4px;
+    letter-spacing:.02em;
+  }
+
+  .info-box{
+    background:var(--paperSoft);
+    border:1px solid var(--line);
+    padding:20px 24px;
+    margin:0 0 32px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .info-line{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:15px;
+    line-height:1.6;
+  }
+  .info-marker{
+    flex:0 0 8px;
+    width:8px; height:8px;
+    background:var(--ink);
+    margin-top:7px;
+  }
+  .info-line b{font-weight:500;}
+
+  .section{
+    padding-top:28px;
+    margin-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .section.first{border-top:none; margin-top:0; padding-top:0;}
+  .section h3{
+    font-size:19px;
+    font-weight:500;
+    margin:0 0 14px;
+  }
+  .section h3 .num{color:var(--mute); font-weight:400; font-variant-numeric:tabular-nums;}
+  .section p{
+    font-size:15px;
+    line-height:1.75;
+    margin:0 0 14px;
+  }
+  .section p:last-child{margin-bottom:0;}
+
+  /* chart */
+  .chart-note{
+    font-size:12px;
+    color:var(--mute);
+    margin:0 0 14px;
+  }
+  .chart-title{
+    font-size:16px;
+    font-weight:500;
+    margin:0 0 18px;
+  }
+  .chart-row{
+    display:grid;
+    grid-template-columns:230px 1fr 34px;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .chart-label{
+    font-size:13.5px;
+    text-align:right;
+    line-height:1.35;
+  }
+  .chart-track{
+    position:relative;
+    height:22px;
+    background-image:repeating-linear-gradient(to left, var(--line) 0, var(--line) 1px, transparent 1px, transparent 20%);
+  }
+  .chart-bar{
+    position:absolute;
+    inset-inline-start:0;
+    top:0; bottom:0;
+    background:var(--ink);
+  }
+  .chart-bar.highlight{background:var(--neon);}
+  .chart-value{
+    font-size:13.5px;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+  .chart-axis{
+    display:grid;
+    grid-template-columns:230px 1fr 34px;
+    gap:12px;
+    margin-top:2px;
+  }
+  .chart-axis-track{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--mute);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* goals table (3 col) */
+  .goals-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    border-top:1px solid var(--ink);
+  }
+  .goals-col{
+    border-inline-start:1px solid var(--line);
+    padding:16px 18px;
+  }
+  .goals-col:first-child{border-inline-start:none;}
+  .goals-col h4{
+    font-size:13px;
+    font-weight:500;
+    margin:0 0 12px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--ink);
+  }
+  .goals-col ul{list-style:none; margin:0; padding:0;}
+  .goals-col li{
+    position:relative;
+    padding-inline-start:14px;
+    font-size:13.5px;
+    line-height:1.6;
+    margin-bottom:10px;
+  }
+  .goals-col li:last-child{margin-bottom:0;}
+  .goals-col li:before{
+    content:'▪';
+    position:absolute;
+    inset-inline-start:0;
+    top:0;
+  }
+
+  /* status table (2 col zebra) */
+  .status-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  .status-table th{
+    text-align:right;
+    font-weight:500;
+    padding:10px 14px;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    font-size:13px;
+  }
+  .status-table td{
+    padding:14px;
+    line-height:1.6;
+    vertical-align:top;
+  }
+  .status-table tbody tr:nth-child(even){background:var(--zebra);}
+
+  /* management guide */
+  .guide-item{
+    border-inline-start:2px solid var(--line);
+    padding-inline-start:16px;
+    margin-bottom:20px;
+  }
+  .guide-item:last-child{margin-bottom:0;}
+  .guide-chip{
+    display:inline-block;
+    font-size:12px;
+    font-weight:500;
+    border:1px solid var(--ink);
+    padding:2px 10px;
+    margin-bottom:8px;
+  }
+  .guide-item p{margin:0; font-size:14.5px; line-height:1.7;}
+  .guide-bullets{list-style:none; margin:8px 0 0; padding:0;}
+  .guide-bullets li{
+    position:relative;
+    padding-inline-start:16px;
+    font-size:14.5px;
+    line-height:1.7;
+    margin-bottom:10px;
+  }
+  .guide-bullets li:last-child{margin-bottom:0;}
+  .guide-bullets li:before{
+    content:'•';
+    position:absolute;
+    inset-inline-start:0;
+    top:0;
+  }
+
+  /* logistics */
+  .logi-list{list-style:none; margin:0; padding:0;}
+  .logi-list > li{
+    position:relative;
+    padding-inline-start:18px;
+    font-size:14.5px;
+    line-height:1.7;
+    margin-bottom:12px;
+  }
+  .logi-list > li:last-child{margin-bottom:0;}
+  .logi-list > li:before{
+    content:'';
+    position:absolute;
+    inset-inline-start:0;
+    top:8px;
+    width:6px; height:6px;
+    background:var(--ink);
+    border-radius:50%;
+  }
+  .logi-sub{list-style:none; margin:10px 0 0; padding:0;}
+  .logi-sub li{
+    position:relative;
+    padding-inline-start:18px;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:8px;
+    color:var(--ink);
+  }
+  .logi-sub li:last-child{margin-bottom:0;}
+  .logi-sub li:before{
+    content:'';
+    position:absolute;
+    inset-inline-start:0;
+    top:6px;
+    width:6px; height:6px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+  }
+  .logi-plain p{font-size:14.5px; line-height:1.7; margin:0 0 10px;}
+  .logi-plain p:last-child{margin-bottom:0;}
+
+  footer{
+    max-width:980px;
+    margin:0 auto;
+    padding:32px 24px 64px;
+    font-size:12px;
+    color:var(--muteLight);
+  }
+
+  @media (max-width:640px){
+    .chart-row, .chart-axis{grid-template-columns:120px 1fr 28px; gap:8px;}
+    .chart-label{font-size:12px;}
+    .goals-grid{grid-template-columns:1fr;}
+    .goals-col{border-inline-start:none; border-top:1px solid var(--line); padding:16px 0;}
+    .goals-col:first-child{border-top:none;}
+    header.site-header{padding:36px 16px 20px;}
+    nav.tabs{padding:0 16px;}
+    main{padding:0 16px 80px;}
+  }
+
+  /* gate */
+  .app-hidden{display:none;}
+  .gate{
+    position:fixed; inset:0; z-index:1000;
+    background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .gate-card{
+    max-width:380px; width:100%;
+    background:var(--paperSoft);
+    border:1px solid var(--line);
+    padding:44px 32px;
+    text-align:center;
+  }
+  .gate-eyebrow{font-size:11px; letter-spacing:.06em; color:var(--mute); margin:0 0 16px;}
+  .gate-title{
+    font-size:26px; font-weight:500; margin:0 0 14px;
+    border-bottom:3px solid var(--sun); display:inline-block; padding-bottom:8px;
+  }
+  .gate-sub{font-size:14px; color:var(--mute); line-height:1.7; margin:0 0 28px;}
+  .gate-label{display:block; font-size:12px; color:var(--mute); margin:0 0 6px; text-align:right;}
+  .gate-input{
+    width:100%; box-sizing:border-box; padding:12px 14px;
+    border:1px solid var(--ink); border-radius:0;
+    font-family:inherit; font-size:15px; background:#fff; color:var(--ink);
+    margin:0 0 16px;
+  }
+  .gate-input:focus{outline:2px solid var(--sun); outline-offset:0;}
+  .gate-btn{
+    width:100%; padding:13px; background:var(--sun);
+    border:1px solid var(--ink); border-radius:0;
+    font-family:inherit; font-weight:500; font-size:15px; cursor:pointer;
+  }
+  .gate-btn:hover{background:var(--sunDeep);}
+  .gate-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  .gate-error{color:var(--down); font-size:13px; margin:14px 0 0;}
+  .gate-note{font-size:11px; color:var(--muteLight); margin:20px 0 0;}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <p class="gate-eyebrow">מסמך פנימי ורגיש</p>
+    <h1 class="gate-title">היי אסף, בועז, נורה וקרן</h1>
+    <p class="gate-sub">אמנם אני יוצאת לחל"ד בקרוב, אבל כמו שאתם מכירים אותי - חשוב לי להשאיר את כל הדברים הכי מסודרים ונוחים בשבילכם. הקובץ הזה מוגן בסיסמה כמובן, כי יש כאן מידע רגיש על העובדים בצוות. בהצלחה!</p>
+    <form id="gate-form" autocomplete="off">
+      <label class="gate-label" for="gate-pass">סיסמה</label>
+      <input class="gate-input" id="gate-pass" name="password" type="password" autocomplete="off" required>
+      <button class="gate-btn" type="submit">יאללה לעבודה</button>
+      <p class="gate-error" id="gate-error" hidden>סיסמה שגויה - נסו שוב</p>
+    </form>
+    <p class="gate-note">מסך זה נועד למניעת צפייה מקרית בלבד ואינו מהווה הגנת אבטחה מלאה.</p>
+  </div>
+</div>
+
+<div class="app-hidden" id="app">
+<a class="skip-link" href="#main-content">דלג לתוכן</a>
+
+<header class="site-header">
+  <p class="eyebrow">מסמך מעבר ניהול צוות</p>
+  <h1 class="site-title">צוות בועז · צוות נורה</h1>
+  <p class="site-meta">זמינגו · אופיר אטיאס · יולי 2026</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="עובדי הצוות" id="tabs"></nav>
+
+<main id="main-content"></main>
+
+<footer>מסמך פנימי · זמינגו</footer>
+</div>
+
+<script>
+const employees = [
+{
+  id:'yael', num:'01', name:'יעל', team:'בועז',
+  tenure:`ותק בזמינגו- שנתיים וחצי, מעצבת מובילה`,
+  clients:`לקוחות עיקריים- לאומי עסקים (אתר+ אפליקציה), לאומי טרייד (טפסי מסחר), פייבוקס, גוב, רידמן`,
+  chart:{
+    note:null,
+    title:`יעל | ציונים לפי קריטריון`,
+    items:[
+      {label:`מבצע/ת עבודה איכותית ויעילה`, value:9},
+      {label:`פתוח/ה לקבל משוב`, value:8},
+      {label:`לוקח/ת אחריות`, value:9},
+      {label:`חותר/ת למצוינות`, value:9},
+      {label:`עמידה בתפוקות, זמנים ואיכות`, value:8},
+      {label:`שיתוף פעולה מול יחידות אחרות`, value:8},
+      {label:`התנהגות אמינה והוגנת`, value:8},
+      {label:`עבודת צוות ושיתוף ידע`, value:7, highlight:true},
+      {label:`התמודדות עם שינויים`, value:9},
+      {label:`מעלה רעיונות ופתרונות יצירתיים`, value:8},
+      {label:`תודעת שירות`, value:8},
+      {label:`מתעדכן/ת ולומד/ת`, value:9}
+    ]
+  },
+  sections:[
+    {type:'text', num:'01', title:'תמונת מצב', paragraphs:[
+      `שנת 2026 הייתה עבור יעל שנת התרחבות והתבססות מקצועית, בה הובילה משמעותית בפרויקטים כמו לאומי עסקים אתר ואפליקציה ופייבוקס. היא בלטה בסדר וארגון, יסודיות וסגירת משימות מקצה לקצה, תקשורת בין-אישית נעימה ושותפות ואמון עם הצוות. לצד זאת הוגדרו לה כמה כיווני התפתחות: מעבר מתפקיד ביצועי לתפקיד ניהולי-מוביל יותר, פיתוח יוזמה וסקרנות, וחידוד היכולת לתת פידבקים ממוקדים.`
+    ]},
+    {type:'goals3', headers:[`נושאים בולטים לחיוב`,`נקודות שיפור`,`יעדים לשנה הקרובה`], columns:[
+      [`הובלה עצמאית של משימות ותהליכים מורכבים`,`מצוינות מקצועית ואיכות ביצוע גבוהה ועקבית`,`הטמעת מתודולוגיות AI חדשות בעבודה`,`שותפות ואמון, תקשורת בין-אישית נעימה`],
+      [`חיזוק אסרטיביות מקצועית - פער שחוזר שנה שנייה ברציפות`,`שיתוף ידע יזום עם הצוות, לא רק בתוך הפרויקטים שלה`,`ראייה מערכתית רחבה יותר, מעבר למשימה הבודדת`],
+      [`הובלת מתודולוגיית AI בסטודיו - ממחקר ועד עיצוב סופי`,`בניית מומחיות מקצועית (Professional Authority) בתחום מוגדר`,`חיזוק יכולות ניהוליות - מהובלת משימות להובלת תחומים שלמים`]
+    ]},
+    {type:'text', num:'03', title:'סגנון עבודה', paragraphs:[
+      `יעל מפגינה רמת ביצוע גבוהה מאוד באופן עקבי. במהלך השנה הובילה תכולות משמעותיות בפרויקטים מרכזיים, בהם לאומי טרייד, Gov ותהליך ה-AI בפרויקט רידמן. התוצרים שהיא מגישה מאופיינים באיכות גבוהה, חשיבה אפיונית מעמיקה ודיוק עיצובי. לצד זאת היא מנהלת את עבודתה בצורה מסודרת, מעריכה לוחות זמנים באופן מציאותי, מציפה חסמים מבעוד מועד ומצליחה לעמוד ביעדים גם כאשר הפרויקטים מורכבים ודינמיים.`
+    ]},
+    {type:'guide', num:'04', title:'מדריך ניהול', items:[
+      {label:`מה עובד`, text:`לתת לה בעלות מלאה על תחום או פרויקט משמעותי - זה בדיוק מה שהוציא ממנה את הביצועים הגבוהים ביותר, בפרויקטי Gov ולאומי טרייד.`},
+      {label:`מה חשוב לדחוף`, text:`לבקש ממנה במפורש להביע עמדה נחרצת יותר ולשתף ידע ביוזמה - שני אלה לא יקרו מעצמם, כי הם נוגדים במידה מסוימת את הסטייל הטבעי הנעים והמכבד שלה.`},
+      {label:`קואצ'ינג מומלץ`, text:`ישיר אך מכבד, עם דגש חזק על כך שמותר וראוי לקחת עמדה ברורה. מכיוון שהנושא חזר פעמיים ברציפות בלי שינוי, מומלץ לשנות גישה - למשל תרגול מצבי מחלוקת בפועל, ולא רק שיחה עליהם במסגרת משוב.`},
+      {label:`ממה להימנע`, text:`להניח שהיא 'תמיד תסתדר לבד' - בדיוק בגלל שהיא כל כך עצמאית, קל לפספס שהיא צריכה דחיפה חיצונית באסרטיביות ובשיתוף ידע.`}
+    ]},
+    {type:'text', num:'05', title:'פיתוח קריירה', paragraphs:[
+      `יעל שואפת להתנסות בכמה שיותר התנסויות ניהוליות. סיכמנו שבתור התחלה היא תקבל אחריות על תוכנית ההתמחויות ועל ההובלה של לאומי טרייד. אני ממליצה להמשיך לדחוף את זה גם אל מול אסף כי יש לה הרבה יכולות ויש לה הרבה מה לתרום לזמינגו מעבר ליכולות המקצועיות שלה כמעצבת`
+    ]},
+    {type:'logistics', num:'06', title:'נקודות לוגיסטיות', bullets:[
+      `היא מתחילה לעבוד מוקדם ויוצאת מוקדם, צריך לשים לב שזה לא מוקדם מידי ושהיא לא משחקת עם זה יותר מידי. אני עשיתי לה שיחה על זה לפני חצי שנה שהיא צריכה לשים לב לגמישות בשעות ולתת מענה ללקוחות גם אחרי השעה 15:00. היא הבינה וקיבלה, אבל אני מרגישה שזה חוזר על עצמו שוב עכשיו`,
+      `באופן כללי מסוכם שהיא תעבוד 8 שעות ולא 9 (מול אסף)`,
+      `חופשי חגים- אני ממליצה לשים לב לזה לפני ותכנן איתה את זה (תמיד יש לה חוסר של ימים ומאושר מול אסף להיות גמישים איתה מבחינת החל"ת)`,
+      {text:`חופשים מתוכננים-`, sub:[`02.08–13.08 חל"ת`,`סוכות 25.09–03.10`]}
+    ]}
+  ]
+},
+{
+  id:'may', num:'02', name:'מאי', team:'בועז',
+  tenure:`ותק בזמינגו- כחודשיים`,
+  clients:`לקוחות עיקריים- Leumi Trade, mygov, מנורה`,
+  chart:null,
+  sections:[
+    {type:'text', num:'01', title:'תמונת מצב', paragraphs:[
+      `מאי השתלבה בצורה טובה בצוות ומפגינה גישה חיובית ללמידה. היא לוקחת אחריות על המשימות שלה, פתוחה מאוד לקבלת פידבק ומגלה רצון אמיתי להשתפר. היא שירותית, נעימה לעבודה ומייצרת שיתוף פעולה טוב עם הסביבה. יחד עם זאת, עדיין יש מספר תחומים משמעותיים שכדאי להמשיך לפתח כדי להגיע לרמת עצמאות גבוהה יותר.`
+    ]},
+    {type:'goals3', headers:[`נושאים בולטים לחיוב`,`נקודות שיפור`,`יעדים לשנה הקרובה`], columns:[
+      [`לוקחת אחריות אישית ומוסר עבודה גבוה`,`פתוחה מאוד לקבלת משוב ולמידה מתמשכת`,`שירותית ונעימה, משתלבת היטב בצוות`],
+      [`הערכת זמנים ותיעדוף מדויקים יותר`,`איכות התוצרים כבר בסבב הראשון`,`חשיבה ביקורתית והבעת עמדה מקצועית`],
+      [`UI/UX Skills with AI Workflow`,`Multitasking & Ownership - ניהול מספר משימות במקביל`,`Client Focus - פוקוס לקוח`]
+    ]},
+    {type:'text', num:'02', title:'סגנון עבודה', paragraphs:[
+      `עובדת כרגע באופן תלוי-הכוונה ונשארת באזור הנוחות שלה - לא תמיד מעלה דגל כשמתפנה לה זמן ולא יוזמת לקיחת משימות נוספות. סביר שהמגמה תשתנה עם צבירת ביטחון וניסיון בסטודיו`
+    ]},
+    {type:'guide', num:'03', title:'מדריך ניהול', items:[
+      {label:`מה עובד`, text:`אתגור הדרגתי - הוספת אחריות ומשימות במקביל, ועידוד יוזמה, בשילוב עם משוב ישיר וממוקד שהיא קולטת טוב. באופן כללי היא קצת יותר מתפזרת בפוקוס של העבודה (הרבה טלפון ובדברים אישיים שלה במהלך היום). אני התחלתי לעבוד איתה על מה שקשור לשיטת עבודה כדי לקחת אחריות על המשימות שתחתיה והעלתי את הנקודה שמצופה ממנה ליותר פרואקטיביות כשהיא רואה שאין אצלה מספיק משימות או שהיא צריכה לסגור מעגל על משימות שתחתיה.`},
+      {label:`ממה כדאי להימנע`, text:`להשאיר אותה יותר מדי זמן ב'אזור הנוחות' בלי דחיפה עדינה - הנטייה הטבעית שלה היא להמתין שיחלקו לה עבודה.`},
+      {label:`סטייל פידבק מומלץ`, text:`ישיר, תדיר, ומספק הזדמנות לתרגול בפועל ולא רק הערות.`},
+      {label:`ממה להימנע`, text:`לתת לה יותר מדי חופש בלי מסגרת - היא עדיין לא מבקשת עומס בעצמה.`}
+    ]},
+    {type:'text', num:'05', title:'פיתוח קריירה', paragraphs:[
+      `מוקדם להגדיר כיוון קריירה מפורט - מאי בתחילת תקופת חפיפה. מומלץ להתמקד בשלב זה בעמידה בשלושת מדדי ההצלחה שהוגדרו (UX/UI עם workflow AI, ניהול מספר משימות במקביל, פוקוס לקוח), ולבסס עצמאות בסיסית לפני שמגדירים יעדי צמיחה ארוכי טווח.`
+    ]},
+    {type:'logisticsPlain', num:'06', title:'נקודות לוגיסטיות', lines:[
+      `חתונה 19-20.8`,
+      `בהמשך הרחוק מתוכנן ירח דבש (לא יוגעת עוד מתי)`
+    ]}
+  ]
+},
+{
+  id:'litar', num:'03', name:'ליטל', team:'בועז',
+  tenure:`ותק בזמנגו- כשנה, התחילה בהתמחות, עברה למשרת סטודנטית ואחרי הירח דבש צפויה להיכנס למשרה מלאה.`,
+  clients:`לקוחות עיקריים- מנורה, לאומי טרייד`,
+  chart:{
+    note:`"שיתוף פעולה מול יחידות אחרות" סומן "לא רלוונטי" בטופס ולכן הושמט; נוסף קריטריון AI חדש`,
+    title:`ליטל | ציונים לפי קריטריון - עדכון`,
+    items:[
+      {label:`מבצע/ת עבודה איכותית ויעילה`, value:6},
+      {label:`פתוח/ה לקבל משוב`, value:8},
+      {label:`לוקח/ת אחריות`, value:8},
+      {label:`חותר/ת למצוינות`, value:7},
+      {label:`עמידה בתפוקות, זמנים ואיכות`, value:7},
+      {label:`התנהגות אמינה והוגנת`, value:8},
+      {label:`עבודת צוות ושיתוף ידע`, value:7},
+      {label:`התמודדות עם שינויים`, value:8},
+      {label:`מעלה רעיונות ופתרונות יצירתיים`, value:6},
+      {label:`תודעת שירות`, value:7},
+      {label:`מתעדכן/ת ולומד/ת`, value:6},
+      {label:`מיישם/ת כלי AI (קריטריון חדש)`, value:6, highlight:true}
+    ]
+  },
+  sections:[
+    {type:'text', num:'01', title:'תמונת מצב', paragraphs:[
+      `ליטל הצטרפה כמתמחה בקיץ 2025 והחלה משרת סטודנטית בנובמבר. במהלך השנה האחרונה עבדה פעמיים בשבוע והייתה פחות גמישה מבחינת נתינת שעות נוספות (יותר תחושה של "באה לעבודה" ופחות רוצה לנצל הזדמנויות להתפתחויות מקצועיות).`,
+      `בשיחת המשוב שקיימנו ביולי ליטל שיתפה כי הייתה רוצה לקבל מהמנהלים יותר הכוונה להזדמנויות למידה ולחיבורים מקצועיים בתוך הארגון, מתוך רצון להרחיב את הידע שלה ולהיחשף לעולמות תוכן נוספים. שוחחנו על כך שחלק משמעותי מההתפתחות המקצועית תלוי גם ביוזמה האישית, בסקרנות וביכולת לזהות ולבקש באופן אקטיבי הזדמנויות המתאימות לתחומי העניין שלה, ולא להסתמך רק על הכוונה מצד המנהלים. לצד זאת, הסכמתי כי למנהלים יש תפקיד משמעותי ביצירת החיבורים הנכונים ובהנגשת הידע וההתמחויות הקיימים בארגון, כדי לאפשר לה להיחשף לתחומים חדשים ולמקסם את ההתפתחות המקצועית שלה.`
+    ]},
+    {type:'goals3', headers:[`נושאים בולטים לחיוב`,`נקודות שיפור`,`יעדים לשנה הקרובה`], columns:[
+      [`אחריות אישית ומוסר עבודה גבוה`,`פתיחות לקבלת משוב ולמידה מתמשכת`,`עבודת צוות טובה ותקשורת נעימה עם לקוחות`],
+      [`הקפדה על איכות התוצרים לפני מסירה`,`העמקת מחקר וחשיבה יצירתית - נשענת בעיקר על פתרונות מוכרים`,`יוזמה בזיהוי הזדמנויות לשיפור`],
+      [`הובלת תכולות עיצוב מקצה לקצה בעצמאות גדלה`,`פיתוח חשיבה עיצובית ויוזמה מקצועית בשילוב AI`,`בחירת תחום התמחות והעברת ידע לצוות`]
+    ]},
+    {type:'text', num:'03', title:'סגנון עבודה', paragraphs:[
+      `נוטה לבחור בפתרונות מוכרים ובטוחים על פני חשיבה יצירתית פתוחה - הציון הנמוך ביותר שלה, 5, הוא ב'מעלה רעיונות ופתרונות יצירתיים'. ציון 6 גם ב'ביצוע עבודה איכותית ויעילה' וב'לוקחת אחריות על התהליך' מצביע על צורך בפיתוח עצמאות ועומק, לצד מוסר העבודה הגבוה שכבר קיים.`
+    ]},
+    {type:'guide', num:'04', title:'מדריך ניהול', items:[
+      {label:`מה עובד`, text:`היא מגיבה טוב למשוב ישיר ועניני - אפשר וכדאי לתת לה פידבק ברור על איכות ולצפות שתיישם אותו. באופן כללי בגלל שהיא עובדת שעתית אז המשימות שהייתי נותנת לה היו מתוכננות משבוע לשבוע בהתאם לצרכים של הצוות. היה לנו מסמך שהייתי מעדכנת לה שם את המשימות כל פעם (וזה עזר לי אחר כך במילוי שעות עליה)`},
+      {label:`מה חשוב`, text:`להטיל עליה אחריות רחבה יותר בהדרגה עם המעבר למשרה מלאה, ולתת לה מרחב לפתח מומחיות בתחום שהיא פחות בטוחה בו כיום - יעד שהוגדר לה במפורש ל-2026.`},
+      {label:`קואצ'ינג מומלץ`, text:`תומך אך מאתגר - לדרוש ממנה להביא כמה כיווני חשיבה לפני שבוחרים פתרון, כדי לדחוף אותה מעבר לפתרון הראשון שעולה לה. נקודות למנטורינג:`}
+    ]},
+    {type:'text', num:'05', title:'פיתוח קריירה', paragraphs:[
+      `עם המעבר למשרה מלאה, ההזדמנות המרכזית היא הובלת תכולות עיצוב מקצה לקצה באופן עצמאי יותר, פיתוח מומחיות בתחום מוגדר שתוכל בהמשך לחלוק עם הצוות, ושילוב מושכל של AI בתהליך העיצוב - מחקר, יצירת רעיונות וגיבוש קונספטים.`
+    ]},
+    {type:'logistics', num:'06', title:'נקודות לוגיסטיות', bullets:[
+      `26.7-8.8 הקמות (לא עובדת)`,
+      `אוגוסט (7 ימי עבודה) ← 9.8-19.8 חוזרת לעבודה`,
+      {text:`קדימה:`, sub:[
+        `1.9 פנויה להתחלת משרה מלאה (בפועל סוכם עם אסף להעלות את מספר הימים שהיא עובדת ולהישאר במשרה שעתית)`,
+        `7-15.10 חופש חתונה`,
+        `28.10-2.12 ירח דבש (אחריו כנראה תתחיל את המשרה המלאה, כדאי לסכם את זה לפני שתצא כמובן)`
+      ]}
+    ]}
+  ]
+},
+{
+  id:'ratam', num:'04', name:'רתם', team:'נורה',
+  tenure:`ותק בזמינגו- דצמבר 2025 (Mid-level)`,
+  clients:`לקוחות עיקריים- מנורה (פורטל סוכנים, סטייל גייד, קונספט אתר שיווקי), לאומי טרייד (פתיחת תיק, עולם הייעוץ, שווקים), Hendrix`,
+  chart:{
+    note:`מבוסס על משוב רותם.pdf (הציונים הסופיים שהוזנו ב-6.7.26)`,
+    title:`רתם | ציונים לפי קריטריון - עדכון`,
+    items:[
+      {label:`מבצע/ת עבודה איכותית ויעילה`, value:7},
+      {label:`פתוח/ה לקבל משוב`, value:8},
+      {label:`לוקח/ת אחריות`, value:8},
+      {label:`חותר/ת למצוינות`, value:7},
+      {label:`עמידה בתפוקות, זמנים ואיכות`, value:8},
+      {label:`שיתוף פעולה מול יחידות אחרות`, value:8},
+      {label:`התנהגות אמינה והוגנת`, value:8},
+      {label:`עבודת צוות ושיתוף ידע`, value:7},
+      {label:`התמודדות עם שינויים`, value:6},
+      {label:`מעלה רעיונות ופתרונות יצירתיים`, value:7},
+      {label:`תודעת שירות`, value:6},
+      {label:`מתעדכן/ת ולומד/ת`, value:6, highlight:true}
+    ]
+  },
+  sections:[
+    {type:'text', num:'01', title:'תמונת מצב', paragraphs:[
+      `רתם הצטרף לזמינגו בדצמבר 2025 בתפקיד Mid-level. שיחת המשוב מ-20/01/2026 ציינה עבודת צוות ובריינסטורמינג פתוח, אחריות ומוסר עבודה גבוהים, ויוזמה באיתור הזדמנויות - לצד צורך לחזק מיקוד (הבחנה בין עיקר לטפל) וסדר וארגון אישי. רתם הראה התקדמות ברורה בממד הניהולי-ארגוני (ריבוי משימות, אחריות, תיעדוף), אך הפער בתקשורת מול לקוחות ובהבחנה בין עיקר לטפל נותר עקבי בין שני המשובים - ואף קיבל דגש חזק יותר במשוב החדש, כולל יעד נפרד לשנה הקרובה בנושא תקשורת ושירותיות מקצועית.`
+    ]},
+    {type:'goals3', headers:[`נושאים בולטים לחיוב`,`נקודות שיפור`,`יעדים לשנה הקרובה`], columns:[
+      [`אחריות אישית גבוהה ובעלות מלאה על משימות`,`שותף מקצועי שניתן לסמוך עליו, מביא חשיבה ביקורתית`,`שיפור מוכח בניהול מספר פרויקטים במקביל`,`כתובת מקצועית עבור חברי צוות צעירים`],
+      [`הבחנה בין עיקר לטפל - פער מרכזי שלא נסגר`,`תקשורת ושירותיות מול לקוחות - החמיר בין שני המשובים`,`הרחבת שימוש בכלי AI וטכנולוגיות חדשות`,`הובלת יוזמות מקצה לקצה, לא רק זיהוין`],
+      [`הובלת יוזמה או מתודולוגיית עבודה אחת מקצה לקצה`,`אימוץ עקבי של כלי AI וטכנולוגיות חדשות`,`גישה פתוחה, סקרנית ומתודולוגית יותר בכניסה לפרויקטים חדשים`]
+    ]},
+    {type:'text', num:'02', title:'סגנון עבודה', paragraphs:[
+      `עובד טוב באופן ממוקד ועמוק על משימה אחת, אך ניהול מספר משימות ופרויקטים במקביל הוגדר כאתגר במשוב 5 החודשים - ולפי טופס ההערכה החדש חל בו שיפור משמעותי, עם עלייה לציון 8 בעמידה בתפוקות. זו אחת ההתקדמויות הברורות והמתועדות ביותר שלו. עדיין קיים אתגר בהבחנה בין עיקר לטפל - נטייה להעמיק באלמנטים בעלי ערך עיצובי גבוה אך השפעה נמוכה על מטרות הפרויקט.`
+    ]},
+    {type:'guide', num:'03', title:'מדריך ניהול', items:[
+      {label:`מה עובד`, texts:[
+        `לתת מרחב לצד אחריות - לאפשר לו להוביל תחומים ויוזמות באופן עצמאי, תוך ליווי ומשוב שוטף, כדי לחזק את המעבר שלו ממבצע מקצועי למוביל תהליכים.`,
+        `לבנות מערכת יחסים המבוססת על אמון ושיח פתוח - לקיים תקשורת ישירה, בגובה העיניים, ובשקיפות, לאפשר שיח מקצועי פתוח גם במצבי אי-הסכמה, ולבנות מערכת יחסים המבוססת על אמון הדדי, שתאפשר לרותם להביע את עמדתו ולהיות פתוח לקבלת משוב.`
+      ]},
+      {label:`מה דורש תשומת לב`, texts:[
+        `ללוות את הטמעת החדשנות באופן פרקטי - לעודד את רותם להתנסות בכלי AI ובמתודולוגיות עבודה חדשות מתוך חיבור לאתגרים אמיתיים בפרויקטים, כך שהלמידה תהיה יישומית ותייצר ערך מיידי לעבודה השוטפת.`,
+        `לסייע ביצירת איזון בין איכות לביצוע - לעזור לרותם לזהות מתי נכון להשקיע בירידה לפרטים ומתי להתמקד במה שמייצר את הערך הגבוה ביותר לפרויקט, תוך שמירה על איזון בין העבודה לבין עומסים אישיים ותקופות מאתגרות.`,
+        `לספק משוב שוטף על התנהלות מול לקוחות - לשקף לרותם באופן קונקרטי מצבים שבהם התקשורת מול לקוחות יכול להיות מותאם יותר, וללוות אותו בפיתוח היכולת לשלב בין הישירות והאותנטיות המאפיינות אותו לבין תקשורת שירותית, אמפתית ומותאמת לסוג הלקוח ולשלב במערכת היחסים.`
+      ]},
+      {label:`קואצ'ינג מומלץ`, texts:[
+        `לאתגר אותו באופן יזום לצאת מאזורי הנוחות ולהתנסות בכלים, טכנולוגיות ומתודולוגיות חדשות.`,
+        `לכוון אותו לחשיבה על <b>Impact</b> - תיעדוף נכון בין הבחנה בין עיקר לטפל ואיזון בין איכות, זמן וערך עסקי.`,
+        `לספק משוב קונקרטי ושוטף על התנהלות מול לקוחות וממשקים, עם דוגמאות מהשטח.`,
+        `לעודד אותו להוביל רעיונות משלב החשיבה ועד ליישום בפועל.`,
+        `לשקף לו התקדמות והצלחות לאורך הדרך, לצד הצבת אתגרי התפתחות חדשים.`,
+        `לאפשר שיח פתוח, בגובה העיניים, המבוסס על אמון ומשוב הדדי.`
+      ]},
+      {label:`ממה להימנע`, texts:[
+        `Micromanagement או פיקוח צמוד על אופן הביצוע.`,
+        `מתן משימות ביצועיות בלבד, ללא הזדמנויות להוביל ולהשפיע.`,
+        `ניסיון "להחליש" את הישירות שלו, במקום לעזור לו להתאים אותה לסיטואציה ולקהל.`,
+        `לאפשר לו להישאר לאורך זמן באזורי הנוחות המקצועיים שלו, ללא אתגרי צמיחה והתפתחות.`
+      ]}
+    ]},
+    {type:'text', num:'04', title:'פיתוח קריירה', paragraphs:[
+      `לתת לו יותר הזדמנויות להובלה מקצועית וחניכה של מעצבים צעירים בתוך הסטודיו, אך עדיין לשמור לו על פרויקטים של הנדס און (הוא לא בהכרח מתאים למסלול ניהולי).`
+    ]},
+    {type:'logistics', num:'05', title:'נקודות לוגיסטיות', bullets:[
+      `באופן כללי הוא ממש מעדכן על תכנונים קדימה, על אילוצים ועל עדכוני סיום עבודה (אני אהבתי את זה:)`,
+      `יש לו יום בשבוע שהוא יוצא מוקדם ב16:00 (בדרך כלל רביעי)`,
+      `10-17/9 חופשה במאוריציוס (5 ימי חופש)`,
+      {text:`תאריכים שצופה שיצטרך עדכון בהם חופשים (לא סופי)`, sub:[
+        `9-13/8: אעדכן כשנקבל עדכון מהגן. זה שבוע שאמורים להחזיר להורים על המלחמה עם איראן, עמרי לא היה אז בגן אז עדיין אז יכול להיות שלא נהיה זכאים. מעדכן`,
+        `16-31/8 זה שבועיים שאין גן. אני צופה שאצטרך כאן לפחות יומיים`
+      ]}
+    ]}
+  ]
+}
+];
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function renderChart(chart){
+  const wrap = el('div','section');
+  if(chart.note) wrap.appendChild(el('p','chart-note', chart.note));
+  wrap.appendChild(el('p','chart-title', chart.title));
+  chart.items.forEach(item=>{
+    const row = el('div','chart-row');
+    row.appendChild(el('div','chart-label', item.label));
+    const track = el('div','chart-track');
+    const bar = el('div','chart-bar'+(item.highlight?' highlight':''));
+    bar.style.width = (item.value/10*100)+'%';
+    track.appendChild(bar);
+    row.appendChild(track);
+    row.appendChild(el('div','chart-value', item.value));
+    wrap.appendChild(row);
+  });
+  const axis = el('div','chart-axis');
+  axis.appendChild(el('div',''));
+  const axisTrack = el('div','chart-axis-track');
+  [0,2,4,6,8,10].forEach(n=> axisTrack.appendChild(el('span','',n)) );
+  axis.appendChild(axisTrack);
+  axis.appendChild(el('div',''));
+  wrap.appendChild(axis);
+  return wrap;
+}
+
+function renderSection(sec){
+  if(sec.type === 'text'){
+    const s = el('div','section');
+    s.appendChild(el('h3','', `<span class="num">${sec.num} |</span> ${sec.title}`));
+    sec.paragraphs.forEach(p=> s.appendChild(el('p','',p)) );
+    return s;
+  }
+  if(sec.type === 'goals3'){
+    const s = el('div','section');
+    const grid = el('div','goals-grid');
+    sec.headers.forEach((h,i)=>{
+      const col = el('div','goals-col');
+      col.appendChild(el('h4','',h));
+      const ul = el('ul');
+      sec.columns[i].forEach(li=> ul.appendChild(el('li','',li)) );
+      col.appendChild(ul);
+      grid.appendChild(col);
+    });
+    s.appendChild(grid);
+    return s;
+  }
+  if(sec.type === 'status2'){
+    const s = el('div','section');
+    s.appendChild(el('h3','', `<span class="num">${sec.num} |</span> ${sec.title}`));
+    const table = el('table','status-table');
+    const thead = el('thead');
+    const trh = el('tr');
+    sec.headers.forEach(h=> trh.appendChild(el('th','',h)) );
+    thead.appendChild(trh);
+    table.appendChild(thead);
+    const tbody = el('tbody');
+    sec.rows.forEach(r=>{
+      const tr = el('tr');
+      r.forEach(c=> tr.appendChild(el('td','',c)) );
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    s.appendChild(table);
+    return s;
+  }
+  if(sec.type === 'guide'){
+    const s = el('div','section');
+    s.appendChild(el('h3','', `<span class="num">${sec.num} |</span> ${sec.title}`));
+    sec.items.forEach(it=>{
+      const box = el('div','guide-item');
+      box.appendChild(el('span','guide-chip', it.label));
+      if(it.texts){
+        const ul = el('ul','guide-bullets');
+        it.texts.forEach(t=> ul.appendChild(el('li','',t)) );
+        box.appendChild(ul);
+      } else {
+        box.appendChild(el('p','',it.text));
+      }
+      s.appendChild(box);
+    });
+    return s;
+  }
+  if(sec.type === 'logistics'){
+    const s = el('div','section');
+    s.appendChild(el('h3','', `<span class="num">${sec.num} |</span> ${sec.title}`));
+    const ul = el('ul','logi-list');
+    sec.bullets.forEach(b=>{
+      const li = el('li');
+      if(typeof b === 'string'){
+        li.innerHTML = b;
+      } else {
+        li.innerHTML = b.text;
+        const sub = el('ul','logi-sub');
+        b.sub.forEach(s2=> sub.appendChild(el('li','',s2)) );
+        li.appendChild(sub);
+      }
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    return s;
+  }
+  if(sec.type === 'logisticsPlain'){
+    const s = el('div','section');
+    s.appendChild(el('h3','', `<span class="num">${sec.num} |</span> ${sec.title}`));
+    const wrap = el('div','logi-plain');
+    sec.lines.forEach(l=> wrap.appendChild(el('p','',l)) );
+    s.appendChild(wrap);
+    return s;
+  }
+}
+
+function renderEmployee(emp){
+  const panel = el('div','panel');
+  panel.id = 'panel-'+emp.id;
+  panel.setAttribute('role','tabpanel');
+  panel.setAttribute('aria-labelledby','tab-'+emp.id);
+  panel.setAttribute('tabindex','0');
+
+  panel.appendChild(el('div','ghost-num', emp.num));
+  if(emp.team) panel.appendChild(el('p','team-tag', `צוות ${emp.team}`));
+  panel.appendChild(el('h2','employee-name', emp.name));
+
+  const info = el('div','info-box');
+  [emp.tenure, emp.clients].forEach(line=>{
+    const row = el('div','info-line');
+    row.appendChild(el('span','info-marker'));
+    const parts = line.split(/-(.+)/s);
+    if(parts.length > 1){
+      row.appendChild(el('span','', `<b>${parts[0]}</b>-${parts[1]}`));
+    } else {
+      row.appendChild(el('span','', line));
+    }
+    info.appendChild(row);
+  });
+  panel.appendChild(info);
+
+  if(emp.chart) panel.appendChild(renderChart(emp.chart));
+  emp.sections.forEach(sec=> panel.appendChild(renderSection(sec)) );
+
+  const firstSection = panel.querySelector('.section');
+  if(firstSection) firstSection.classList.add('first');
+
+  return panel;
+}
+
+const tabsNav = document.getElementById('tabs');
+const main = document.getElementById('main-content');
+
+employees.forEach((emp, i)=>{
+  const btn = el('button','tab-btn', `<span class="tab-num">${emp.num}</span><span>${emp.name}</span>`);
+  btn.id = 'tab-'+emp.id;
+  btn.setAttribute('role','tab');
+  btn.setAttribute('aria-selected', i===0 ? 'true':'false');
+  btn.setAttribute('aria-controls','panel-'+emp.id);
+  btn.tabIndex = i===0 ? 0 : -1;
+  btn.addEventListener('click', ()=> activate(i));
+  tabsNav.appendChild(btn);
+
+  const panel = renderEmployee(emp);
+  if(i===0) panel.classList.add('active');
+  main.appendChild(panel);
+});
+
+function activate(index){
+  const btns = tabsNav.querySelectorAll('.tab-btn');
+  const panels = main.querySelectorAll('.panel');
+  btns.forEach((b,i)=>{
+    const on = i===index;
+    b.setAttribute('aria-selected', on ? 'true':'false');
+    b.tabIndex = on ? 0 : -1;
+    if(on) b.focus();
+  });
+  panels.forEach((p,i)=> p.classList.toggle('active', i===index) );
+}
+
+tabsNav.addEventListener('keydown', (e)=>{
+  const btns = Array.from(tabsNav.querySelectorAll('.tab-btn'));
+  const current = btns.findIndex(b=> b.getAttribute('aria-selected')==='true');
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); activate((current+1)%btns.length); }
+  if(e.key === 'ArrowRight'){ e.preventDefault(); activate((current-1+btns.length)%btns.length); }
+});
+
+/* password gate */
+(function(){
+  const PASSWORD = 'fifa';
+  const gate = document.getElementById('gate');
+  const app = document.getElementById('app');
+  const form = document.getElementById('gate-form');
+  const input = document.getElementById('gate-pass');
+  const error = document.getElementById('gate-error');
+
+  input.focus();
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(input.value.trim().toLowerCase() === PASSWORD){
+      gate.style.display = 'none';
+      app.classList.remove('app-hidden');
+      const main = document.getElementById('main-content');
+      if(main) main.focus();
+    } else {
+      error.hidden = false;
+      input.value = '';
+      input.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
